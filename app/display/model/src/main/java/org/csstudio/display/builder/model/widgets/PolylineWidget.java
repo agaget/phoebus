@@ -143,9 +143,6 @@ public class PolylineWidget extends PolyBaseWidget
         }
     };
 
-    private volatile WidgetProperty<WidgetColor> line_color;
-    private volatile WidgetProperty<Integer> line_width;
-    private volatile WidgetProperty<LineStyle> line_style;
     private volatile WidgetProperty<Arrows> arrows;
     private volatile WidgetProperty<Integer> arrow_length;
 
@@ -165,9 +162,6 @@ public class PolylineWidget extends PolyBaseWidget
     protected void defineProperties(final List<WidgetProperty<?>> properties)
     {
         super.defineProperties(properties);
-        properties.add(line_width = propLineWidth.createProperty(this, 3));
-        properties.add(line_color = propLineColor.createProperty(this, new WidgetColor(0, 0, 255)));
-        properties.add(line_style = propLineStyle.createProperty(this, LineStyle.SOLID));
         properties.add(arrows = propArrows.createProperty(this, Arrows.NONE));
         properties.add(arrow_length = propArrowLength.createProperty(this, 20));
     }
@@ -178,7 +172,7 @@ public class PolylineWidget extends PolyBaseWidget
         if ("background_color".equals(name))
         {
             logger.log(Level.WARNING, "Deprecated access to " + this + " property 'background_color'. Use 'line_color'");
-            return line_color;
+            return super.propLineColor();
         }
         return super.getProperty(name);
     }
@@ -191,24 +185,6 @@ public class PolylineWidget extends PolyBaseWidget
             return new LegacyWidgetConfigurator(persisted_version);
         else
             return super.getConfigurator(persisted_version);
-    }
-
-    /** @return 'line_color' property */
-    public WidgetProperty<WidgetColor> propLineColor()
-    {
-        return line_color;
-    }
-
-    /** @return 'line_width' property */
-    public WidgetProperty<Integer> propLineWidth()
-    {
-        return line_width;
-    }
-
-    /** @return 'line_style' property */
-    public WidgetProperty<LineStyle> propLineStyle()
-    {
-        return line_style;
     }
 
     /** @return 'arrows' property */

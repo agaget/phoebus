@@ -232,7 +232,7 @@ public class DisplayEditorInstance implements AppInstance
 
             // In read-only mode, only allow copy and re-load.
             // Tree may be shown, but property panel remains hidden
-            // since it doesn't support a read-only mode.
+            // since it doesn't support a read-only mode.-
             if (EditorUtil.isDisplayReadOnly(model))
                 menu.getItems().setAll(copy,
                                        new SeparatorMenuItem(),

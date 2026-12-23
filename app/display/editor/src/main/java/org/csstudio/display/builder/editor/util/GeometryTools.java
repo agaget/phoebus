@@ -19,6 +19,7 @@ import org.csstudio.display.builder.model.ChildrenProperty;
 import org.csstudio.display.builder.model.DisplayModel;
 import org.csstudio.display.builder.model.Widget;
 import org.csstudio.display.builder.model.properties.InsetsWidgetProperty;
+import org.csstudio.display.builder.model.widgets.PolyBaseWidget;
 import org.csstudio.display.builder.model.widgets.TabsWidget;
 import org.csstudio.display.builder.model.widgets.TabsWidget.TabItemProperty;
 
@@ -89,14 +90,37 @@ public class GeometryTools
                                widget.propHeight().getValue());
     }
 
+    /** Get bounds of widget, relative to container, including line for PolyBaseWidgets
+     *  @param widget Model widget
+     *  @return {@link Rectangle2D}
+     */
+    public static Rectangle2D getBoundsLine(final Widget widget)
+    {
+        if (widget instanceof PolyBaseWidget){
+            return new Rectangle2D(
+                    widget.propX().getValue()-((PolyBaseWidget) widget).propLineWidth().getValue()/2,
+                    widget.propY().getValue()- ((PolyBaseWidget) widget).propLineWidth().getValue()/2,
+                    widget.propWidth().getValue()+((PolyBaseWidget) widget).propLineWidth().getValue(),
+                    widget.propHeight().getValue()+((PolyBaseWidget) widget).propLineWidth().getValue());
+
+        }else {
+            return new Rectangle2D(
+                    widget.propX().getValue(),
+                    widget.propY().getValue(),
+                    widget.propWidth().getValue(),
+                    widget.propHeight().getValue());
+        }
+    }
+
     /** Get bounds of widgets relative to container
      *  @param widgets Model widgets
      *  @return {@link Rectangle2D}
      */
     public static Rectangle2D getBounds(final Collection<Widget> widgets)
     {
+
         return widgets.stream()
-                      .map(GeometryTools::getBounds)
+                      .map(GeometryTools::getBoundsLine)
                       .reduce(null, GeometryTools::join);
     }
 
